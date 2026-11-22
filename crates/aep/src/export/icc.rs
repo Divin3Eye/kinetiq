@@ -110,7 +110,7 @@ fn profile(desc: &str, trc: Vec<u8>) -> Vec<u8> {
     }
     let tags: [(&[u8; 4], Vec<u8>); 10] = [
         (b"desc", mluc(desc)),
-        (b"cprt", mluc("No copyright, use freely (EffectCraft)")),
+        (b"cprt", mluc("No copyright, use freely (Kinetiq)")),
         (b"wtpt", xyz_tag(w50)),
         (b"chad", sf32),
         (b"rXYZ", xyz_tag([m50[0][0], m50[1][0], m50[2][0]])),

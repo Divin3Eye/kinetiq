@@ -233,13 +233,13 @@ fn postscript_and_full_names_resolve() {
 /// font menus list every instance.
 #[test]
 fn variable_named_instances_resolve_and_list() {
-    const FAMILY: &str = "EffectCraft Instance Test";
+    const FAMILY: &str = "Kinetiq Instance Test";
     let instances = [
-        ("Light", 300.0, Some("EffectCraftInstanceTest-Light")),
-        ("Regular", 400.0, Some("EffectCraftInstanceTest-Regular")),
+        ("Light", 300.0, Some("KinetiqInstanceTest-Light")),
+        ("Regular", 400.0, Some("KinetiqInstanceTest-Regular")),
         ("Black", 900.0, Some("EffectCraftInstanceTest-Black")),
         ("Extra Bold", 800.0, None),
-        ("Bold Italic", 700.0, Some("EffectCraftInstanceTest-BoldItalic")),
+        ("Bold Italic", 700.0, Some("KinetiqInstanceTest-BoldItalic")),
     ];
     assert_eq!(add_font_data(crate::sfnt::test_font::variable(FAMILY, &instances, true)).len(), 1);
     let wght = |r: &Resolved| instance_variations(r);
@@ -259,7 +259,7 @@ fn variable_named_instances_resolve_and_list() {
     let ps = resolve("EffectCraftInstanceTest-Black", "Regular");
     assert!(!ps.missing && ps.face == black.face, "{ps:?}");
     assert_eq!(wght(&ps), vec![("wght".to_string(), 900.0)]);
-    assert_eq!(wght(&resolve("EffectCraftInstanceTest-ExtraBold", "")), vec![("wght".to_string(), 800.0)]);
+    assert_eq!(wght(&resolve("KinetiqInstanceTest-ExtraBold", "")), vec![("wght".to_string(), 800.0)]);
     assert_eq!(wght(&resolve("effectcraft instance test extra bold", "")), vec![("wght".to_string(), 800.0)]);
     // A named instance keeps its own index, so layout applies its axis values.
     let bold_italic = resolve(FAMILY, "Bold Italic");

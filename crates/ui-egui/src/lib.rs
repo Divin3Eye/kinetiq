@@ -33,6 +33,8 @@ pub mod gpu_failure;
 pub mod header;
 pub mod i18n;
 pub mod icons;
+/// Kinetiq: in-app AI assistant + Skills / Plugins / Artifacts panels.
+pub mod kinetiq;
 pub mod menu_keys;
 pub mod menus;
 pub mod native_menu;

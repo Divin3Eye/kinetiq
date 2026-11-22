@@ -9,3 +9,7 @@ __pycache__/
 
 # After Effects test corpus fetched by `cargo xtask aep-corpus`
 /corpus/
+
+# Kinetiq
+kinetiq/agent/node_modules/
+build.log

@@ -49,7 +49,7 @@ pub(crate) fn map(file: Root<'_, '_>, current: &ProjectSettings, col: &mut Colle
                 // sRGB stays unset, which is the same.
                 out.output_space = (cs != ColorSpace::Srgb).then_some(cs);
             }
-            None => col.lose(LossCategory::ProjectSettings, format!("working space '{name}' (no EffectCraft counterpart; the current one is kept)")),
+            None => col.lose(LossCategory::ProjectSettings, format!("working space '{name}' (no Kinetiq counterpart; the current one is kept)")),
         },
         None => {}
     }

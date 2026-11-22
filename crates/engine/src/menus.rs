@@ -533,7 +533,7 @@ fn effect_categories() -> Vec<MenuNode> {
 /// The After Effects menu layout. Labels use "..." like AE's macOS menus.
 pub const TREE: &str = r#"
 [mac] EffectCraft
-  About EffectCraft... | app.about
+  About Kinetiq... | app.about
   ---
   Settings...
     General... | app.settings {"page":"general"} | Cmd+Alt+;
@@ -554,11 +554,11 @@ pub const TREE: &str = r#"
     3D... | app.settings {"page":"3d"}
     Scripting & Expressions... | app.settings {"page":"scripting"}
   ---
-  Hide EffectCraft | app.hide
+  Hide Kinetiq | app.hide
   Hide Others | app.hideOthers
   Show All | app.showAll
   ---
-  Quit EffectCraft | app.quit
+  Quit Kinetiq | app.quit
 File
   New
     New Project | file.newProject
@@ -586,7 +586,7 @@ File
     Multiple Files... | file.importMultiple
     Adobe After Effects Project... | file.importAep
     Adobe Premiere Pro Project... | file.importTimeline
-    EffectCraft Project... | file.importProject
+    Kinetiq Project... | file.importProject
     Vanishing Point (.vpe)... | file.importVanishingPoint
     Placeholder... | file.importPlaceholder
     Solid... | file.importSolid
@@ -1300,8 +1300,13 @@ Window
   Create Nulls From Paths | window.panel {"panel":"createNullsFromPaths"}
   VR Comp Editor | window.panel {"panel":"vrCompEditor"}
   @dynamic:scriptPanels
+  ---
+  AI Chat | window.panel {"panel":"aiChat"}
+  Skills | window.panel {"panel":"skills"}
+  Plugins | window.panel {"panel":"plugins"}
+  Artifacts | window.panel {"panel":"artifacts"}
 Help
-  EffectCraft Help... | help.docs {"page":"help"} | F1
+  Kinetiq Help... | help.docs {"page":"help"} | F1
   Scripting Help... | help.docs {"page":"scripting"}
   Expression Reference... | help.docs {"page":"expressions"}
   Effect Reference... | help.docs {"page":"effects"}
@@ -1315,15 +1320,15 @@ Help
   Enable Logging | help.enableLogging
   Reveal Logging File | help.revealLogFile
   ---
-  Join the ArtCraft Discord... | help.discord
+  Kinetiq Community... | help.discord
   Provide Feedback... | help.reportIssue
   ---
-  ArtCraft Website | help.website
-  EffectCraft Home Page | help.appPage
-  EffectCraft on GitHub | help.github
+  Kinetiq Website | help.website
+  Kinetiq Home Page | help.appPage
+  Based on EffectCraft engine (GitHub) | help.github
   Open Demo Project | file.openDemoProject
   [!mac] ---
-  [!mac] About EffectCraft... | app.about
+  [!mac] About Kinetiq... | app.about
 "#;
 
 #[cfg(test)]

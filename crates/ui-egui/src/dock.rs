@@ -55,10 +55,18 @@ pub enum PanelKind {
     CreateNullsFromPaths,
     /// Window ▸ VR Comp Editor (our own panel).
     VrCompEditor,
+    /// Kinetiq: the in-app AI assistant.
+    AiChat,
+    /// Kinetiq: the assistant's skills.
+    Skills,
+    /// Kinetiq: MCP servers and plugins.
+    Plugins,
+    /// Kinetiq: files the assistant made.
+    Artifacts,
 }
 
 impl PanelKind {
-    pub const ALL: [PanelKind; 34] = [
+    pub const ALL: [PanelKind; 38] = [
         PanelKind::Project,
         PanelKind::EffectControls,
         PanelKind::Composition,
@@ -93,6 +101,10 @@ impl PanelKind {
         PanelKind::ContentAwareFill,
         PanelKind::CreateNullsFromPaths,
         PanelKind::VrCompEditor,
+        PanelKind::AiChat,
+        PanelKind::Skills,
+        PanelKind::Plugins,
+        PanelKind::Artifacts,
     ];
     pub fn title(self) -> &'static str {
         match self {
@@ -132,6 +144,10 @@ impl PanelKind {
             PanelKind::ContentAwareFill => "Content-Aware Fill",
             PanelKind::CreateNullsFromPaths => "Create Nulls From Paths",
             PanelKind::VrCompEditor => "VR Comp Editor",
+            PanelKind::AiChat => "AI Chat",
+            PanelKind::Skills => "Skills",
+            PanelKind::Plugins => "Plugins",
+            PanelKind::Artifacts => "Artifacts",
         }
     }
     pub fn id(self) -> String {
@@ -730,7 +746,7 @@ mod tests {
             }
         }
         let all = Workspace::new(workspace("All Panels"));
-        for p in PanelKind::ALL.iter().filter(|p| !matches!(p, ScriptConsole | EssentialGraphics | MaskInterpolation)) {
+        for p in PanelKind::ALL.iter().filter(|p| !matches!(p, ScriptConsole | EssentialGraphics | MaskInterpolation | AiChat | Skills | Plugins | Artifacts)) {
             assert!(all.is_open(*p), "All Panels lacks {p:?}");
         }
         // No built-in workspace uses accordions: right columns are frames split vertically.
