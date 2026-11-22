@@ -7,6 +7,10 @@
 // Config: argv[2] is a JSON object {mcp:{command,args}, cwd, model?, permissionMode?, systemPrompt?}
 import { query } from "@anthropic-ai/claude-agent-sdk";
 import readline from "node:readline";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { hfServer } from "./hf.mjs";
 
 const cfg = JSON.parse(process.argv[2] || "{}");
 const send = (o) => process.stdout.write(JSON.stringify(o) + "\n");
@@ -25,7 +29,12 @@ Facts about this live (bridged) editor, so you don't waste turns:
 - render_frame with "times" (a contact sheet) returns the image inline only; it can't be saved to a path here. To save frames,
   call render_frame once per time with path=<Artifacts>/<name>_<t>s.png and "inline": false. Use an inline sheet just to look.
 - Prefer the kinetiq tools over shell commands. Don't stitch images with ffmpeg or Python unless the user asks.
-- Use batch for multi-step edits (one undo step), and add_keyframe with interpolation for eased motion.`;
+- Use batch for multi-step edits (one undo step), and add_keyframe with interpolation for eased motion.
+
+MOTION GRAPHICS: build designed motion graphics (titles, kinetic type, cards, counters, UI mockups, lower thirds, transitions) as
+HyperFrames compositions with the kinetiq_hf tools (hf_new -> write index.html -> hf_check -> hf_look -> hf_render), NOT by hand-keyframing
+Kinetiq layers. ALWAYS follow the "kinetiq-motion" skill for any video/motion request: plan the beat sheet first and show it, then build
+beat by beat with the LOOK loop. Use Kinetiq's own tools for compositing, footage, colour, timing tweaks and checking the final comp.`;
 
 // ---- input queue -> AsyncIterable<SDKUserMessage> (one long-lived session, multi-turn) ----
 let pending = [], wake = null, closed = false;
@@ -40,8 +49,19 @@ const push = (text) => {
   if (wake) { const w = wake; wake = null; w(); }
 };
 
+// Bundled Kinetiq skills (kinetiq/skills) are copied into the workspace's .claude/skills on start, so the
+// assistant always has the current version (project-level skills; the user's own ~/.claude/skills load too).
+function syncSkills() {
+  try {
+    const src = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "skills");
+    const dst = path.join(cfg.cwd || process.cwd(), ".claude", "skills");
+    if (fs.existsSync(src)) fs.cpSync(src, dst, { recursive: true });
+  } catch (e) { log("skill sync failed", String(e)); }
+}
+
 let q = null;
 function start() {
+  syncSkills();
   const options = {
     cwd: cfg.cwd || process.cwd(),
     settingSources: ["user", "project"],          // loads ~/.claude/skills, plugins, CLAUDE.md like Claude Code
@@ -49,11 +69,12 @@ function start() {
     permissionMode: cfg.permissionMode || "acceptEdits",
     // The editor's own tools are pre-approved (everything they do is undoable in Kinetiq).
     // Other MCP servers / shell tools still go through the SDK's normal permission rules.
-    allowedTools: ["mcp__kinetiq", ...(cfg.allowedTools || [])],
+    allowedTools: ["mcp__kinetiq", "mcp__kinetiq_hf", "Skill", ...(cfg.allowedTools || [])],
     systemPrompt: { type: "preset", preset: "claude_code", append: cfg.systemPrompt || SYSTEM },
     mcpServers: {
       ...(cfg.extraMcp || {}),
       ...(cfg.mcp ? { kinetiq: { type: "stdio", command: cfg.mcp.command, args: cfg.mcp.args || [] } } : {}),
+      kinetiq_hf: hfServer(cfg),
     },
     ...(cfg.model ? { model: cfg.model } : {}),
   };

@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- HYPERFRAMES REEL starter (pure motion graphics, 1080x1920). Copy this folder per video.
+     Preview: npx hyperframes preview   Check: npx hyperframes check --json   Look: npx hyperframes snapshot --at 1,3
+     Render: npx hyperframes render -o out.mp4   Transparent for Premiere/AE: --format mov (ProRes 4444) or --format png-sequence
+     House rules: house-taste-and-qa + motion-graphics-hyperframes skills. -->
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/CustomEase.min.js"></script>
+<script src="assets/js/house.js"></script>
+<style>
+@font-face { font-family: "Jakarta"; src: url("assets/fonts/PlusJakartaSans.ttf"); font-weight: 200 800; }
+@font-face { font-family: "Anton"; src: url("assets/fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "BarlowC"; src: url("assets/fonts/BarlowCondensed-Black.ttf"); font-weight: 900; }
+@font-face { font-family: "Kalam"; src: url("assets/fonts/Kalam-Bold.ttf"); font-weight: 700; }
+:root {
+  --accent: #E8743B;   /* accent ONLY: <= 15% of any frame */
+  --accent2: #F6E7A1;  /* active caption word */
+  --paper: #F3EEE4; --ink: #1B1B1D; --grey: #8A857C;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F3EEE4; }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 40%, #F7F3EA 0%, #E9E2D3 100%); z-index: 0; }
+.gfx { position: absolute; z-index: 10; }
+/* ---- captions: ONE fixed baseline (chest, y~1300) + ONE alternate slot (y~1480) ---- */
+.cap { position: absolute; left: 60px; width: 960px; z-index: 30; display: flex; justify-content: center; }
+.cap[data-slot="main"] { top: 1240px; }
+.cap[data-slot="alt"]  { top: 1430px; }
+.cap-in { font-family: "Jakarta"; font-weight: 800; font-size: 92px; line-height: 1.05; color: #fff; white-space: nowrap;
+  -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); transform-origin: 50% 70%; }
+.cap-in .w { display: inline-block; }
+.cap-in .em { color: var(--accent); font-size: 1.15em; }
+/* ---- example graphics (replace per reel) ---- */
+.slam { left: 60px; width: 960px; top: 300px; text-align: center; font-family: "Anton"; font-size: 210px; line-height: .9;
+  color: var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: -2px; }
+.slam b { color: var(--accent); font-weight: 400; }
+.card { left: 120px; top: 360px; width: 840px; padding: 34px 44px; background: var(--paper); color: var(--ink); border-radius: 26px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.08), 0 24px 50px rgba(0,0,0,.28); font-family: "BarlowC"; font-weight: 900; }
+.card .lbl { font-size: 46px; color: var(--grey); text-transform: uppercase; letter-spacing: 1px; }
+.card .num { font-family: "Anton"; font-size: 150px; line-height: 1; }
+.card .bar { height: 18px; border-radius: 9px; background: #e3dccd; margin-top: 18px; overflow: hidden; }
+.card .bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="bg" class="clip" data-start="0" data-duration="10" data-track-index="0"></div>
+
+  <!-- ===== GRAPHICS (edit freely; each needs class="clip gfx", data-start, data-duration, a stable id) ===== -->
+  <div id="g-hook" class="clip gfx slam" data-start="0.15" data-duration="1.9" data-track-index="1">REAL <b>ESTATE?</b></div>
+  <div id="g-card" class="clip gfx card" data-start="2.4" data-duration="2.6" data-track-index="1">
+    <div class="lbl">Reel views</div><div class="num" id="g-card-num">0</div><div class="bar"><i id="g-card-bar"></i></div>
+  </div>
+
+  <!-- ===== CAPTIONS ===== -->
+  <div id="captions" data-track-kind="captions">
+  <div id="cap-0" class="clip cap" data-start="0.4" data-duration="1.6" data-track-index="9" data-slot="main"><div class="cap-in"><span class="w" data-t="0.40">aapka</span> <span class="w em" data-t="0.80">face</span></div></div>
+  </div>
+</div>
+<script>
+  const tl = gsap.timeline({ paused: true });
+  // ---- graphics timeline (house moves; times in seconds) ----
+  HOUSE.slam(tl, "#g-hook", 0.15, 1.9);
+  HOUSE.pop(tl, "#g-card", 2.4, 2.6, { spring: true });
+  HOUSE.countUp(tl, "#g-card-num", 2.6, 1.2, 0, 500000);
+  tl.fromTo("#g-card-bar", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "ae" }, 2.6);
+  // ---- captions (generated elements, animated by the house) ----
+  HOUSE.captions(tl);
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
